@@ -13,6 +13,7 @@
     - [4.1 Dò quét cả dải mạng bằng script `nmap_3step_scan.sh`](#41-dò-quét-cả-dải-mạng-bằng-script-nmap_3step_scansh)
     - [4.2 Quét thủ công từng máy](#42-quét-thủ-công-từng-máy)
     - [4.3 Port knocking](#43-port-knocking)
+    - [4.4 Lab case](#44-lab-case)
 - [5. Web enumeration và tấn công web (khai thác tay)](#5-web-enumeration-và-tấn-công-web-khai-thác-tay)
     - [5.1 Tìm thư mục và file ẩn](#51-tìm-thư-mục-và-file-ẩn)
     - [5.2 Tấn công thường gặp](#52-tấn-công-thường-gặp)
@@ -274,6 +275,28 @@ Lưu ý:
 - Nếu service đã mở trước khi knock → firewall có thể đang ACCEPT, bỏ qua bước knock.
 - `ssh` lỗi host key: thêm `-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null`.
 - Chuỗi knock có thể lộ trong JS/config/source web; grep các port lạ hoặc comment `knock`.
+
+### 4.4 Lab case
+
+**MAIL02 — Zimbra 8.8.15**
+
+```text
+1. HTTP :PORT Zimbra 8.8.15
+2. /zimbra/assets/login.js → <USER1>:<PASSWORD1> + knock <KNOCK_PORTS>
+3. knock <KNOCK_PORTS> → SSH <USER1>@HOST
+4. /etc/mail/mail.conf → <USER2>:<PASSWORD2>
+5. SSH <USER2>@HOST → pkexec SUID → PwnKit → root
+```
+
+**CLIENT02 — Apache OFBiz 18.12.14**
+
+```text
+1. HTTPS :PORT Apache OFBiz 18.12.14
+2. MSF apache_ofbiz_forgot_password_directory_traversal → shell as ofbiz (uid=999)
+3. /opt/ofbiz/config/lab-ops.properties → <USER>:<PASSWORD>
+4. SSH <USER>@HOST → rbash → vi → :set shell=/bin/sh → :shell
+5. /etc/pam-keys/root.key → /bin/su root
+```
 
 ---
 
