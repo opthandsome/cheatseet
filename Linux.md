@@ -12,6 +12,7 @@
 - [4. Recon và quét port](#4-recon-và-quét-port)
     - [4.1 Dò quét cả dải mạng bằng script `nmap_3step_scan.sh`](#41-dò-quét-cả-dải-mạng-bằng-script-nmap_3step_scansh)
     - [4.2 Quét thủ công từng máy](#42-quét-thủ-công-từng-máy)
+    - [4.3 Port knocking](#43-port-knocking)
 - [5. Web enumeration và tấn công web (khai thác tay)](#5-web-enumeration-và-tấn-công-web-khai-thác-tay)
     - [5.1 Tìm thư mục và file ẩn](#51-tìm-thư-mục-và-file-ẩn)
     - [5.2 Tấn công thường gặp](#52-tấn-công-thường-gặp)
@@ -236,6 +237,43 @@ nmap -p 445 --script smb-vuln* $t
 | 3306 | MySQL | `mysql -h $t -u root -p` |
 | 3389 | RDP | `xfreerdp /v:$t /u:user /p:pass /cert:ignore /dynamic-resolution` |
 | 5985 | WinRM | `evil-winrm -i $t -u user -p pass` |
+
+### 4.3 Port knocking
+
+Service bị `filtered`/đóng dù đã quét full port: thử gửi đúng chuỗi port để mở.
+
+```bash
+# Kali: cài client knock (gói knockd)
+sudo apt install -y knockd
+
+# Gửi chuỗi knock theo đúng thứ tự
+knock $t <PORT1> <PORT2> <PORT3>
+
+# Kiểm tra service đã mở
+nc -z -w3 $t <SSH_PORT> && echo OPEN || echo CLOSED
+ssh -p <SSH_PORT> <USER>@$t
+```
+
+Không có `knock`:
+
+```bash
+for p in <PORT1> <PORT2> <PORT3>; do nc -z -w1 $t "$p"; done
+nc -z -w3 $t <SSH_PORT> && ssh -p <SSH_PORT> <USER>@$t
+```
+
+Hoặc gửi SYN bằng `hping3`:
+
+```bash
+for p in <PORT1> <PORT2> <PORT3>; do sudo hping3 -S -c 1 -p "$p" $t; done
+```
+
+Lưu ý:
+
+- Đúng thứ tự, trong cửa sổ thời gian ngắn (thường 5–10 giây).
+- Rule thường gắn với IP nguồn; kiểm tra `ip route get $t` nếu có nhiều NIC.
+- Nếu service đã mở trước khi knock → firewall có thể đang ACCEPT, bỏ qua bước knock.
+- `ssh` lỗi host key: thêm `-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null`.
+- Chuỗi knock có thể lộ trong JS/config/source web; grep các port lạ hoặc comment `knock`.
 
 ---
 
