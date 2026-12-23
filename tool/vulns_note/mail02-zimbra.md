@@ -13,8 +13,6 @@ Kỳ vọng:
 - `X-Zimbra-Version: 8.8.15_GA_4177`, `Server: nginx`.
 - SNMP: `Zimbra Collaboration Suite 8.8.15_GA_4177 (<HOSTNAME>)`.
 
-Ghi chú: SSH đóng trên một mail server Linux là bất thường → nghi port-knocking. SNMP không lộ user hay sequence.
-
 ### 4.2 Clue pre-auth trong JS
 
 ```bash
