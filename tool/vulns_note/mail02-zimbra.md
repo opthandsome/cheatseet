@@ -76,13 +76,6 @@ knock HOST <KNOCK_PORT_1> <KNOCK_PORT_2> <KNOCK_PORT_3>
 ssh -p PORT <USER2>@HOST
 ```
 
-Kiểm tra dấu hiệu privesc:
-
-```bash
-uname -r                # 5.4.0-90-generic
-pkexec --version        # 0.105
-ls -l /usr/bin/pkexec   # -rwsr-xr-x
-command -v gcc          # /usr/bin/gcc
-```
-
 ### 4.5 Pwnkit → root
+
+Kiểm tra `pkexec` và các bước leo root: xem [CVE-2021-4034 — PwnKit](../lpe/CVE-2021-4034-PwnKit/README.md).

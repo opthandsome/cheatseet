@@ -128,7 +128,7 @@ whoami
 
 Kỳ vọng: `nt authority\system`.
 
-Chi tiết đầy đủ (PrintSpoofer, GodPotato, JuicyPotatoNG, meterpreter SYSTEM, lỗi thường gặp): xem [seimpersonate_privesc.md](../seimpersonate_privesc.md).
+Chi tiết đầy đủ (PrintSpoofer, GodPotato, JuicyPotatoNG, meterpreter SYSTEM, lỗi thường gặp): xem [seimpersonate_privesc.md](../../../seimpersonate_privesc.md).
 
 ## 5. Sau khi có SYSTEM
 
@@ -156,7 +156,7 @@ Ghi chú:
 | `check` báo `Safe` | Target đã vá hoặc không đọc được `siteClientTag`. Kiểm tra lại `/_layouts/15/start.aspx` bằng curl. |
 | Exploit chạy nhưng không có session | `<LHOST>` không reachable từ target, firewall, hoặc payload bị AV chặn. Thử `cmd/windows/generic` + `CMD "powershell -enc ..."`. |
 
-Lỗi khi chạy Potato (thiếu privilege, PrintSpoofer treo, `getsystem` fail): xem [seimpersonate_privesc.md](../seimpersonate_privesc.md#6-lỗi-thường-gặp).
+Lỗi khi chạy Potato (thiếu privilege, PrintSpoofer treo, `getsystem` fail): xem [seimpersonate_privesc.md](../../../seimpersonate_privesc.md#6-lỗi-thường-gặp).
 
 ## 7. Giải thích options (trả lời "tại sao")
 
